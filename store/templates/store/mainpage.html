@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row">
+        
+        <div class="col-lg-3 mb-4">
+            <div class="list-group">
+                <a href="/" class="list-group-item list-group-item-action">
+                    Tüm Ürünler
+                </a>
+                {% for category in categories %}
+                <a href="/?category={{ category.id }}" class="list-group-item list-group-item-action">
+                    {{ category.categoryname }}
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="col-lg-9">
+            <div class="row">
+                {% for product in products %}
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100">
+                        <a href="{% url 'product_detail' product.id %}" class="text-decoration-none text-dark">
+                            {% if product.image %}
+                            <img src="{{ product.image.url }}" class="card-img-top" alt="{{ product.productname }}" style="height: 200px; object-fit: cover;">
+                            {% endif %}
+                            
+                            <div class="card-body pb-0">
+                                <h5 class="card-title">{{ product.productname }}</h5>
+                            </div>
+                        </a>
+
+                        <div class="card-body pt-1">
+                            <p class="card-text fw-bold">{{ product.price }} TL</p>
+                        </div>
+                        <div class="card-footer bg-white border-top-0">
+                            <form action="{% url 'add_to_cart' product.id %}" method="POST">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-dark w-100">Sepete Ekle</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2 class="mb-4">Siparişlerim</h2>
+
+    {% if orders %}
+    <div class="table-responsive">
+        <table class="table table-bordered align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>Ürün</th>
+                    <th>Tarih</th>
+                    <th>Birim Fiyat</th>
+                    <th>Adet</th>
+                    <th>Durum</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for order in orders %}
+                <tr>
+                    <td>{{ order.product.productname }}</td>
+                    <td>{{ order.date }}</td>
+                    <td>{{ order.price }} TL</td>
+                    <td>{{ order.quantity }}</td>
+                    <td>
+                        {% if order.status %}
+                        <span class="badge bg-success">Teslim Edildi</span>
+                        {% else %}
+                        <span class="badge bg-warning text-dark">Hazırlanıyor</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="alert alert-info">
+        Henüz verilmiş bir siparişiniz bulunmuyor.
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
