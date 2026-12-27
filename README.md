@@ -1,24 +1,46 @@
 # Django E-Commerce Web Application
 
-Python, Django ve Bootstrap 5 kullanılarak geliştirilmiş; ürün kataloğu, oturum tabanlı alışveriş sepeti, müşteri üyelik sistemi ve sipariş takibi sunan tam teşekküllü e-ticaret uygulaması.
+Full-stack e-commerce web application built with Python, Django, and Bootstrap 5. Provides a dynamic product catalog, session-based shopping cart, customer authentication, order tracking, and Django admin management.
 
-## Özellikler
-- **Ürün Kataloğu & Filtreleme:** Kategori bazlı dinamik ürün listeleme ve ürün detay sayfaları.
-- **Session Tabanlı Alışveriş Sepeti:** Giriş yapmadan ürün ekleme, adet artırma/azaltma (`+`/`-`) ve ürün silme.
-- **Müşteri Kimlik Doğrulama:** `make_password` / `check_password` ile şifrelenmiş kayıt (`Signup`), giriş (`Login`) ve çıkış (`Logout`) sistemi.
-- **Sipariş Yönetimi (`Checkout` & `Orders`):** Teslimat bilgileriyle sipariş oluşturma, sepet sıfırlama ve geçmiş sipariş durumlarını görüntüleme.
-- **Admin Paneli:** Kategori, ürün, müşteri ve siparişlerin tam yönetimi.
+## Key Features
 
-## Kullanılan Teknolojiler
-- **Backend:** Python 3.12, Django 6.0
+- **Product Catalog & Filtering:** Category-based dynamic product listing and product detail views.
+- **Session-Based Shopping Cart:** Add products, increment/decrement quantities, and remove items without requiring an account.
+- **Customer Authentication:** Signup, login, and logout backed by hashed passwords (`make_password` / `check_password`).
+- **Checkout & Order History:** Place orders with shipping details, automatically clear the cart, and view past order statuses.
+- **Admin Dashboard:** Full management of categories, products, customers, and orders via Django Admin.
+
+## Tech Stack
+
+- **Backend:** Python, Django 6.0
 - **Frontend:** HTML5, CSS3, Bootstrap 5
-- **Veritabanı:** SQLite
+- **Database:** SQLite
 
-## Kurulum ve Çalıştırma
+## Project Structure
+
+```text
+django-ecommerce-app/
+├── ecommerce/         # Project settings, URLs, WSGI/ASGI
+├── store/             # Models (Category, Product, Customer, Order), views, templates
+├── media/products/    # Sample uploaded product images
+├── manage.py
+└── requirements.txt
+```
+
+## Local Setup
+
 ```bash
-git clone [https://github.com/umutayhan99/django-ecommerce-app.git](https://github.com/umutayhan99/django-ecommerce-app.git)
+git clone https://github.com/umutayhan99/django-ecommerce-app.git
 cd django-ecommerce-app
+
+python -m venv .venv
+# Windows: .venv\Scripts\activate
+source .venv/bin/activate
+
 pip install -r requirements.txt
 python manage.py migrate
 python manage.py createsuperuser
 python manage.py runserver
+```
+
+> Note: `db.sqlite3` is intentionally ignored via `.gitignore`. Run `migrate` to initialize a fresh local database.
